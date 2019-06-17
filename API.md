@@ -46,6 +46,12 @@ Endpoint que retorna la lista de eventos para el usuario actual. Requiere autent
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"events": DICT_EVENTOS}`, o `{"classes": {}}` si el usuario no existe o la contraseña es incorrecta.
 
+### `SERVIDOR/get_friends_groups`, POST
+Endpoint que retorna los amigos y grupos del usuario actual. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
+* Retorna: `{"friends": [DICT_USUARIO, DICT_USUARIO, ...], "groups": [DICT_GRUPO, DICT_GRUPO, ...]}`, o `{"friends": [], "groups": []}` si el usuario no existe o la contraseña es incorrecta. Los usuarios devueltos en `friends` no contendrán las claves `MATERIAS`, `PASSWORD`, ni `EMAIL`, ni `ADMIN` si existe.
+
 ## Tipos de datos
 
 ### DICT_USUARIO
@@ -116,5 +122,13 @@ Si el usuario es administrador, el diccionario tendrá además el elemento `"ADM
   "AULA": "<aula>",
   "BLOQUE": "<id_waypoint_mas_proximo>",
   "HORA": "<hora_inicio>:<minuto_inicio>"
+}
+```
+
+### DICT_GRUPO
+
+```
+{
+  "NOMBRE": "<nombre_grupo>"
 }
 ```
