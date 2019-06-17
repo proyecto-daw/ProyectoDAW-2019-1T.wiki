@@ -22,17 +22,29 @@ Endpoint que retorna la lista de áreas de interés. No requiere datos. Devuelve
 * Datos: No necesita
 * Retorna: `{"areas": DICT_AREAS}`.
 
+### `SERVIDOR/events`, GET
+Endpoint que retorna la lista de eventos próximos. No requiere datos. Devuelve un diccionario con los datos de todos los eventos de la próxima semana.
+
+* Datos: No necesita
+* Retorna: `{"events": DICT_EVENTOS}`.
+
 ### `SERVIDOR/signup`, POST
 Endpoint que permite crear una nueva cuenta.
 
 * Datos: `{"data": DICT_USUARIO}`, pero sin la clave `MATERIAS`. Si se envía la clave `MATERIAS` o  `ADMIN`, serán ignoradas por el servidor.
 * Retorna: `{"members": [DICT_USUARIO]}`, igual que el endpoint de login. Esto permite auto-iniciar sesión después de crear una cuenta.
 
-### `SERVIDOR/get_classes`, POST
+### `SERVIDOR/get_my_classes`, POST
 Endpoint que retorna la lista de clases para el usuario actual. Requiere autenticación.
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"classes": [DICT_CLASE, DICT_CLASE, DICT_CLASE, ...]}`, o `{"classes": []}` si el usuario no existe o la contraseña es incorrecta.
+
+### `SERVIDOR/get_my_events`, POST
+Endpoint que retorna la lista de eventos para el usuario actual. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
+* Retorna: `{"events": DICT_EVENTOS}`, o `{"classes": {}}` si el usuario no existe o la contraseña es incorrecta.
 
 ## Tipos de datos
 
@@ -80,6 +92,17 @@ Si el usuario es administrador, el diccionario tendrá además el elemento `"ADM
   "<id_area_1>": [<lat_area_1>, <lng_wp_1>, <nombre_wp_1>], 
   "<id_area_2>": [<lat_area_2>, <lng_wp_2>, <nombre_wp_2>], 
   "<id_area_3>": [<lat_area_3>, <lng_wp_3>, <nombre_wp_3>], 
+  ...
+}
+```
+
+### DICT_EVENTOS
+
+```
+{
+  "<id_evento_1>": ["<nombre_evento>", "<lugar_evento>", "<id_waypoint_mas_proximo>", "<fecha_y_hora_inicio>"],
+  "<id_evento_2>": ["<nombre_evento>", "<lugar_evento>", "<id_waypoint_mas_proximo>", "<fecha_y_hora_inicio>"],
+  "<id_evento_3>": ["<nombre_evento>", "<lugar_evento>", "<id_waypoint_mas_proximo>", "<fecha_y_hora_inicio>"],
   ...
 }
 ```
