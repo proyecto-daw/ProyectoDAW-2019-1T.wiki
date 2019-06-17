@@ -59,10 +59,46 @@ Endpoint para crear un nuevo evento o para editar un evento ya existente. Requie
 * Retorna: `{"event": DICT_EVENTOS}`. DICT_EVENTOS contiene un único elemento que es el evento nuevo o editado.
 
 ### `SERVIDOR/admin/delete_event`, POST
-Endpoint para crear un nuevo evento o para editar un evento ya existente. Requiere autenticación Y ADMIN!.
+Endpoint para eliminar un evento. Requiere autenticación Y ADMIN!
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "event_id": "<id_del_evento>"}`. El usuario debe ser un administrador. El evento con ID pasado será eliminado de la base de datos.
 * Retorna: `{"result": "OK"}`
+
+### `SERVIDOR/admin/new_or_edit_waypoint`, POST
+Endpoint para crear un nuevo waypoint o para editar un waypoint ya existente. Requiere autenticación Y ADMIN!.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "waypoint": DICT_WAYPOINTS}`. El usuario debe ser un administrador. *DICT_WAYPOINTS debe contener un único waypoint!* Si el ID del waypoint en DICT_WAYPOINTS es -1, se creará un nuevo waypoint. Si el ID del waypoint es mayor a 0, el servidor asumirá que se desea editar un waypoint existente.
+* Retorna: `{"waypoint": DICT_WAYPOINTS}`. DICT_WAYPOINTS contiene un único elemento que es el waypoint nuevo o editado.
+
+### `SERVIDOR/admin/delete_waypoint`, POST
+Endpoint para eliminar un waypoint. Requiere autenticación Y ADMIN!
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "waypoint_id": "<id_del_waypoint>"}`. El usuario debe ser un administrador. El waypoint con ID pasado será eliminado de la base de datos.
+* Retorna: `{"result": "OK"}`
+
+### `SERVIDOR/admin/new_or_edit_area`, POST
+Endpoint para crear una nueva área o para editar un área ya existente. Requiere autenticación Y ADMIN!.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "area": DICT_AREAS}`. El usuario debe ser un administrador. *DICT_AREAS debe contener una única área!* Si el ID del área en DICT_AREAS es -1, se creará una nueva área. Si el ID del área es mayor a 0, el servidor asumirá que se desea editar un área existente.
+* Retorna: `{"area": DICT_AREAS}`. DICT_AREAS contiene un único elemento que es el área nueva o editada.
+
+### `SERVIDOR/admin/delete_area`, POST
+Endpoint para eliminar un área. Requiere autenticación Y ADMIN!
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "area_id": "<id_del_area>"}`. El usuario debe ser un administrador. El área con ID pasado será eliminada de la base de datos.
+* Retorna: `{"result": "OK"}`
+
+### `SERVIDOR/admin/view_users`, POST
+Endpoint para que el administrador pueda ver la lista de usuarios. Requiere autenticación Y ADMIN!
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
+* Retorna: `{"users": [DICT_USUARIO, DICT_USUARIO, ...]}`. Los DICT_USUARIO no contienen las claves `MATERIAS` ni `PASSWORD`.
+
+### `SERVIDOR/admin/block_user`, POST
+Endpoint para que el administrador pueda bloquear y desbloquear usuarios. Requiere autenticación Y ADMIN!
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "target": "<email_usuario_objetivo>", "action": "LOCK|UNLOCK"}`
+* Retorna: `{"result": "OK"}`.
 
 ## Tipos de datos
 
@@ -90,7 +126,9 @@ Endpoint para crear un nuevo evento o para editar un evento ya existente. Requie
 }
 ```
 
-Si el usuario es administrador, el diccionario tendrá además el elemento `"ADMIN": "true"`. Si el usuario no es administrador, el diccionario no contendrá la clave `"ADMIN"` con ningún valor (no asumir que devolverá `"ADMIN": "false"`)
+Si el usuario es administrador, el diccionario tendrá además el elemento `"ADMIN": "true"`. Si el usuario no es administrador, el diccionario no contendrá la clave `"ADMIN"` con ningún valor (no asumir que devolverá `"ADMIN": "false"`).
+
+Si el usuario ha sido bloqueado, el diccionario tendrá además el elemento `"BLOCKED": "true"`.
 
 ### DICT_WAYPOINTS
 
