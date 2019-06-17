@@ -7,8 +7,26 @@ Servidor: `https://???.herokuapp.com`
 ### `SERVIDOR/data/users.json`, POST
 Endpoint para inicio de sesión. Requiere que se envíen el email y contraseña del usuario, devuelve un diccionario que contiene los datos del usuario en cuestión si existe un usuario con ese email y contraseña, y un diccionario con una lista vacía si el email o contraseña son erróneos.
 
-* Datos: `{"username": <email de usuario>, "password": <contraseña>}`
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"members": [DICT_USUARIO]}` si el usuario existe, `{"members": []}` si el usuario no existe
+
+### `SERVIDOR/waypoints`, GET
+Endpoint que retorna la lista de waypoints. No requiere datos. Devuelve un diccionario con los datos de todos los waypoints.
+
+* Datos: No necesita
+* Retorna: `{"waypoints": DICT_WAYPOINTS}`.
+
+### `SERVIDOR/areas`, GET
+Endpoint que retorna la lista de áreas de interés. No requiere datos. Devuelve un diccionario con los datos de todos las áreas.
+
+* Datos: No necesita
+* Retorna: `{"areas": DICT_AREAS}`.
+
+### `SERVIDOR/signup`, POST
+Endpoint que permite crear una nueva cuenta.
+
+* Datos: `{"data": DICT_USUARIO}`, pero sin la clave `MATERIAS`. Si se envía la clave `MATERIAS` o  `ADMIN`, serán ignoradas por el servidor.
+* Retorna: `{"members": [DICT_USUARIO]}`, igual que el endpoint de login. Esto permite auto-iniciar sesión después de crear una cuenta.
 
 ## Tipos de datos
 
@@ -37,3 +55,25 @@ Endpoint para inicio de sesión. Requiere que se envíen el email y contraseña 
 ```
 
 Si el usuario es administrador, el diccionario tendrá además el elemento `"ADMIN": "true"`. Si el usuario no es administrador, el diccionario no contendrá la clave `"ADMIN"` con ningún valor (no asumir que devolverá `"ADMIN": "false"`)
+
+### DICT_WAYPOINTS
+
+```
+{
+  "<id_wp_1>": [<lat_wp_1>, <lng_wp_1>, <nombre_wp_1>], 
+  "<id_wp_2>": [<lat_wp_2>, <lng_wp_2>, <nombre_wp_2>], 
+  "<id_wp_3>": [<lat_wp_3>, <lng_wp_3>, <nombre_wp_3>], 
+  ...
+}
+```
+
+### DICT_AREAS
+
+```
+{
+  "<id_area_1>": [<lat_area_1>, <lng_wp_1>, <nombre_wp_1>], 
+  "<id_area_2>": [<lat_area_2>, <lng_wp_2>, <nombre_wp_2>], 
+  "<id_area_3>": [<lat_area_3>, <lng_wp_3>, <nombre_wp_3>], 
+  ...
+}
+```
