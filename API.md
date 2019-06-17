@@ -31,7 +31,7 @@ Endpoint que retorna la lista de eventos próximos. No requiere datos. Devuelve 
 ### `SERVIDOR/signup`, POST
 Endpoint que permite crear una nueva cuenta.
 
-* Datos: `{"data": DICT_USUARIO}`, pero sin la clave `MATERIAS`. Si se envía la clave `MATERIAS` o  `ADMIN`, serán ignoradas por el servidor.
+* Datos: `DICT_USUARIO`, pero sin la clave `MATERIAS`. Si se envía la clave `MATERIAS` o  `ADMIN`, serán ignoradas por el servidor.
 * Retorna: `{"members": [DICT_USUARIO]}`, igual que el endpoint de login. Esto permite auto-iniciar sesión después de crear una cuenta.
 
 ### `SERVIDOR/get_my_classes`, POST
