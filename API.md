@@ -8,7 +8,7 @@ Servidor: `https://???.herokuapp.com`
 Endpoint para inicio de sesión. Requiere que se envíen el email y contraseña del usuario, devuelve un diccionario que contiene los datos del usuario en cuestión si existe un usuario con ese email y contraseña, y un diccionario con una lista vacía si el email o contraseña son erróneos.
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
-* Retorna: `{"members": [DICT_USUARIO]}` si el usuario existe, `{"members": []}` si el usuario no existe
+* Retorna: `{"members": [DICT_USUARIO]}` si el usuario existe, `{"members": []}` si el usuario no existe o la contraseña es incorrecta.
 
 ### `SERVIDOR/waypoints`, GET
 Endpoint que retorna la lista de waypoints. No requiere datos. Devuelve un diccionario con los datos de todos los waypoints.
@@ -27,6 +27,12 @@ Endpoint que permite crear una nueva cuenta.
 
 * Datos: `{"data": DICT_USUARIO}`, pero sin la clave `MATERIAS`. Si se envía la clave `MATERIAS` o  `ADMIN`, serán ignoradas por el servidor.
 * Retorna: `{"members": [DICT_USUARIO]}`, igual que el endpoint de login. Esto permite auto-iniciar sesión después de crear una cuenta.
+
+### `SERVIDOR/get_classes`, POST
+Endpoint que retorna la lista de clases para el usuario actual. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
+* Retorna: `{"classes": [DICT_CLASE, DICT_CLASE, DICT_CLASE, ...]}`, o `{"classes": []}` si el usuario no existe o la contraseña es incorrecta.
 
 ## Tipos de datos
 
@@ -75,5 +81,17 @@ Si el usuario es administrador, el diccionario tendrá además el elemento `"ADM
   "<id_area_2>": [<lat_area_2>, <lng_wp_2>, <nombre_wp_2>], 
   "<id_area_3>": [<lat_area_3>, <lng_wp_3>, <nombre_wp_3>], 
   ...
+}
+```
+
+### DICT_CLASE
+
+```
+{
+  "NOMBRE": "<nombre_materia>",
+  "PARALELO": "<num_paralelo>",
+  "AULA": "<aula>",
+  "BLOQUE": "<id_waypoint_mas_proximo>",
+  "HORA": "<hora_inicio>:<minuto_inicio>"
 }
 ```
