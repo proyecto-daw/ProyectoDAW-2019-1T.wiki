@@ -52,6 +52,18 @@ Endpoint que retorna los amigos y grupos del usuario actual. Requiere autenticac
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"friends": [DICT_USUARIO, DICT_USUARIO, ...], "groups": [DICT_GRUPO, DICT_GRUPO, ...]}`, o `{"friends": [], "groups": []}` si el usuario no existe o la contraseña es incorrecta. Los usuarios devueltos en `friends` no contendrán las claves `MATERIAS`, `PASSWORD`, ni `EMAIL`, ni `ADMIN` si existe.
 
+### `SERVIDOR/admin/new_or_edit_event`, POST
+Endpoint para crear un nuevo evento o para editar un evento ya existente. Requiere autenticación Y ADMIN!.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "event": DICT_EVENTOS}`. El usuario debe ser un administrador. *DICT_EVENTOS debe contener un único evento!* Si el ID del evento en DICT_EVENTOS es -1, se creará un nuevo evento. Si el ID del evento es mayor a 0, el servidor asumirá que se desea editar un evento existente.
+* Retorna: `{"event": DICT_EVENTOS}`. DICT_EVENTOS contiene un único elemento que es el evento nuevo o editado.
+
+### `SERVIDOR/admin/delete_event`, POST
+Endpoint para crear un nuevo evento o para editar un evento ya existente. Requiere autenticación Y ADMIN!.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "event_id": "<id_del_evento>"}`. El usuario debe ser un administrador. El evento con ID pasado será eliminado de la base de datos.
+* Retorna: `{"result": "OK"}`
+
 ## Tipos de datos
 
 ### DICT_USUARIO
