@@ -1,6 +1,6 @@
 # API remota
 
-Servidor: `https://???.herokuapp.com`
+Servidor: `https://fathomless-tor-48974.herokuapp.com`
 
 ## Endpoints
 
@@ -52,49 +52,49 @@ Endpoint que retorna los amigos y grupos del usuario actual. Requiere autenticac
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"friends": [DICT_USUARIO, DICT_USUARIO, ...], "groups": [DICT_GRUPO, DICT_GRUPO, ...]}`, o `{"friends": [], "groups": []}` si el usuario no existe o la contraseña es incorrecta. Los usuarios devueltos en `friends` no contendrán las claves `MATERIAS`, `PASSWORD`, ni `EMAIL`, ni `ADMIN` si existe.
 
-### `SERVIDOR/admin/new_or_edit_event`, POST
+### `SERVIDOR/api_admin/new_or_edit_event`, POST
 Endpoint para crear un nuevo evento o para editar un evento ya existente. Requiere autenticación Y ADMIN!.
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "event": DICT_EVENTOS}`. El usuario debe ser un administrador. *DICT_EVENTOS debe contener un único evento!* Si el ID del evento en DICT_EVENTOS es -1, se creará un nuevo evento. Si el ID del evento es mayor a 0, el servidor asumirá que se desea editar un evento existente.
 * Retorna: `{"event": DICT_EVENTOS}`. DICT_EVENTOS contiene un único elemento que es el evento nuevo o editado.
 
-### `SERVIDOR/admin/delete_event`, POST
+### `SERVIDOR/api_admin/delete_event`, POST
 Endpoint para eliminar un evento. Requiere autenticación Y ADMIN!
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "event_id": "<id_del_evento>"}`. El usuario debe ser un administrador. El evento con ID pasado será eliminado de la base de datos.
 * Retorna: `{"result": "OK"}`
 
-### `SERVIDOR/admin/new_or_edit_waypoint`, POST
+### `SERVIDOR/api_admin/new_or_edit_waypoint`, POST
 Endpoint para crear un nuevo waypoint o para editar un waypoint ya existente. Requiere autenticación Y ADMIN!.
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "waypoint": DICT_WAYPOINTS}`. El usuario debe ser un administrador. *DICT_WAYPOINTS debe contener un único waypoint!* Si el ID del waypoint en DICT_WAYPOINTS es -1, se creará un nuevo waypoint. Si el ID del waypoint es mayor a 0, el servidor asumirá que se desea editar un waypoint existente.
 * Retorna: `{"waypoint": DICT_WAYPOINTS}`. DICT_WAYPOINTS contiene un único elemento que es el waypoint nuevo o editado.
 
-### `SERVIDOR/admin/delete_waypoint`, POST
+### `SERVIDOR/api_admin/delete_waypoint`, POST
 Endpoint para eliminar un waypoint. Requiere autenticación Y ADMIN!
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "waypoint_id": "<id_del_waypoint>"}`. El usuario debe ser un administrador. El waypoint con ID pasado será eliminado de la base de datos.
 * Retorna: `{"result": "OK"}`
 
-### `SERVIDOR/admin/new_or_edit_area`, POST
+### `SERVIDOR/api_admin/new_or_edit_area`, POST
 Endpoint para crear una nueva área o para editar un área ya existente. Requiere autenticación Y ADMIN!.
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "area": DICT_AREAS}`. El usuario debe ser un administrador. *DICT_AREAS debe contener una única área!* Si el ID del área en DICT_AREAS es -1, se creará una nueva área. Si el ID del área es mayor a 0, el servidor asumirá que se desea editar un área existente.
 * Retorna: `{"area": DICT_AREAS}`. DICT_AREAS contiene un único elemento que es el área nueva o editada.
 
-### `SERVIDOR/admin/delete_area`, POST
+### `SERVIDOR/api_admin/delete_area`, POST
 Endpoint para eliminar un área. Requiere autenticación Y ADMIN!
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "area_id": "<id_del_area>"}`. El usuario debe ser un administrador. El área con ID pasado será eliminada de la base de datos.
 * Retorna: `{"result": "OK"}`
 
-### `SERVIDOR/admin/view_users`, POST
+### `SERVIDOR/api_admin/view_users`, POST
 Endpoint para que el administrador pueda ver la lista de usuarios. Requiere autenticación Y ADMIN!
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"users": [DICT_USUARIO, DICT_USUARIO, ...]}`. Los DICT_USUARIO no contienen las claves `MATERIAS` ni `PASSWORD`.
 
-### `SERVIDOR/admin/block_user`, POST
+### `SERVIDOR/api_admin/block_user`, POST
 Endpoint para que el administrador pueda bloquear y desbloquear usuarios. Requiere autenticación Y ADMIN!
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "target": "<email_usuario_objetivo>", "action": "LOCK|UNLOCK"}`
