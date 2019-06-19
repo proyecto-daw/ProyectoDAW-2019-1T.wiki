@@ -145,9 +145,9 @@ Si el usuario ha sido bloqueado, el diccionario tendrá además el elemento `"BL
 
 ```
 {
-  "<id_area_1>": [<lat_area_1>, <lng_wp_1>, <nombre_wp_1>], 
-  "<id_area_2>": [<lat_area_2>, <lng_wp_2>, <nombre_wp_2>], 
-  "<id_area_3>": [<lat_area_3>, <lng_wp_3>, <nombre_wp_3>], 
+  "<id_area_1>": [<lat_area_1>, <lng_area_1>, <nombre_area_1>], 
+  "<id_area_2>": [<lat_area_2>, <lng_area_2>, <nombre_area_2>], 
+  "<id_area_3>": [<lat_area_3>, <lng_area_3>, <nombre_area_3>], 
   ...
 }
 ```
