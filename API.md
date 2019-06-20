@@ -53,11 +53,17 @@ Endpoint que retorna los amigos y grupos del usuario actual. Requiere autenticac
 * Retorna: `{"friends": [DICT_USUARIO, DICT_USUARIO, ...], "groups": [DICT_GRUPO, DICT_GRUPO, ...]}`, o `{"friends": [], "groups": []}` si el usuario no existe o la contraseña es incorrecta. Los usuarios devueltos en `friends` no contendrán las claves `MATERIAS`, `PASSWORD`, ni `EMAIL`, ni `ADMIN` si existe.
 
 ### `SERVIDOR/poll`, POST
-Endpoint que retorna las notificaciones que deben mostrarse a un usuario (sólo las generadas por el servidor, o sea las peticiones de posición realizadas o respondidas por amigos)
+Endpoint que retorna las notificaciones que deben mostrarse a un usuario (sólo las generadas por el servidor, o sea las peticiones de posición realizadas o respondidas por amigos). Requiere autenticación.
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"requests": [DICT_TRACK_REQUEST, DICT_TRACK_REQUEST, ...], "responses": [DICT_TRACK_RESPONSE, DICT_TRACK_RESPONSE, ...]}`, o `{"requests": [], "responses": []}` si el usuario no existe o la contraseña es incorrecta.
 La lista `requests` contiene todas las peticiones de ubicación que han sido hechas AL USUARIO desde la última llamada a `/poll`. La lista `responses` contiene todas las peticiones de ubicación que EL USUARIO HA HECHO y han sido respondidas por OTROS usuarios después de la última llamada a `/poll`. Las peticiones sólo aparecen una vez en `/poll` (esto es, una segunda llamada a `/poll` justo después ya no contendrá ningún request o response que apareció en la primera llamada, sino sólo los requests y responses que se hayan añadido en el intervalo de tiempo transcurrido entre ambas llamadas).
+
+### `SERVIDOR/publish_my_position`, POST
+Endpoint para que un usuario pueda aceptar o denegar una solicitud de localización realizada por otro usuario. Debe hacerse en respuesta a una solicitud aparecida en el `requests` de una llamada a `/poll`. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "friend_email": "<email_de_persona_que_pide_posicion", "decision": "<ACCEPT|REJECT>", "latitude": "<latitud, o -1 si decision==REJECT>", "longitude": "<longitud, o -1 si decision==REJECT>"}`
+* Retorna: `{"status": "OK"}`
 
 ### `SERVIDOR/api_admin/new_or_edit_event`, POST
 Endpoint para crear un nuevo evento o para editar un evento ya existente. Requiere autenticación Y ADMIN!.
