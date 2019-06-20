@@ -65,6 +65,12 @@ Endpoint para que un usuario pueda aceptar o denegar una solicitud de localizaci
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "friend_email": "<email_de_persona_que_pide_posicion", "decision": "<ACCEPT|REJECT>", "latitude": "<latitud, o -1 si decision==REJECT>", "longitude": "<longitud, o -1 si decision==REJECT>"}`
 * Retorna: `{"status": "OK"}`
 
+### `SERVIDOR/ask_position`, POST
+Endpoint para solicitar la ubicación de un amigo. Requiere autenticación. La solicitud expira 5 minutos después de haber sido hecha.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "friend_email": "<email_de_persona_buscada>"}`
+* Retorna: `{"status": "OK"}`, o `{"status": "ERROR"}` si el usuario no ha iniciado sesión o el usuario con email `friend_email` no es su amigo.
+
 ### `SERVIDOR/api_admin/new_or_edit_event`, POST
 Endpoint para crear un nuevo evento o para editar un evento ya existente. Requiere autenticación Y ADMIN!.
 
