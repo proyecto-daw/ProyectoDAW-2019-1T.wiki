@@ -228,7 +228,8 @@ Si el usuario ha sido bloqueado, el diccionario tendrá además el elemento `"BL
 
 ```
 {
-  "NOMBRE": "<nombre_grupo>"
+  "NOMBRE": "<nombre_grupo>",
+  "ID": "<id_grupo>"
 }
 ```
 
