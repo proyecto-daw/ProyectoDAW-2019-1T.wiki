@@ -46,11 +46,35 @@ Endpoint que retorna la lista de eventos para el usuario actual. Requiere autent
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"events": DICT_EVENTOS}`, o `{"classes": {}}` si el usuario no existe o la contraseña es incorrecta.
 
+### `SERVIDOR/add_my_event`, POST
+Endpoint que permite agregar un evento a la lista de eventos para el usuario actual. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "event": "<id_del_evento>"}`
+* Retorna: `{"status": "OK"}`
+
+### `SERVIDOR/remove_my_event`, POST
+Endpoint que permite eliminar un evento de la lista de eventos para el usuario actual. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "event": "<id_del_evento>"}`
+* Retorna: `{"status": "OK"}`
+
 ### `SERVIDOR/get_friends_groups`, POST
 Endpoint que retorna los amigos y grupos del usuario actual. Requiere autenticación.
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"friends": [DICT_USUARIO, DICT_USUARIO, ...], "groups": [DICT_GRUPO, DICT_GRUPO, ...]}`, o `{"friends": [], "groups": []}` si el usuario no existe o la contraseña es incorrecta. Los usuarios devueltos en `friends` no contendrán las claves `MATERIAS`, `PASSWORD`, ni `EMAIL`, ni `ADMIN` si existe.
+
+### `SERVIDOR/add_friend`, POST
+Endpoint que permite agregar un amigo a la lista de amigos para el usuario actual. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "friend": "<email_del_nuevo_amigo>"}`
+* Retorna: `{"status": "OK"}`
+
+### `SERVIDOR/remove_friend`, POST
+Endpoint que permite eliminar un amigo de la lista de amigos para el usuario actual. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "no_longer_friend": "<email_del_ex_amigo>"}`
+* Retorna: `{"status": "OK"}`
 
 ### `SERVIDOR/poll`, POST
 Endpoint que retorna las notificaciones que deben mostrarse a un usuario (sólo las generadas por el servidor, o sea las peticiones de posición realizadas o respondidas por amigos). Requiere autenticación.
