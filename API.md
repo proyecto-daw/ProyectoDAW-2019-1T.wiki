@@ -64,6 +64,12 @@ Endpoint que retorna los amigos y grupos del usuario actual. Requiere autenticac
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>"}`
 * Retorna: `{"friends": [DICT_USUARIO, DICT_USUARIO, ...], "groups": [DICT_GRUPO, DICT_GRUPO, ...]}`, o `{"friends": [], "groups": []}` si el usuario no existe o la contraseña es incorrecta. Los usuarios devueltos en `friends` no contendrán las claves `MATERIAS`, `PASSWORD`, ni `EMAIL`, ni `ADMIN` si existe.
 
+### `SERVIDOR/search_people`, POST
+Endpoint que permite buscar personas. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "query": "<termino_a_buscar_en_email_y_nombre>"}`
+* Retorna: `{"found": [DICT_USUARIO, DICT_USUARIO, ...]}`, pero los `DICT_USUARIO` sólo contienen los valores `NAMES`, `LASTNAMES` y `ID`.
+
 ### `SERVIDOR/add_friend`, POST
 Endpoint que permite agregar un amigo a la lista de amigos para el usuario actual. Requiere autenticación.
 
