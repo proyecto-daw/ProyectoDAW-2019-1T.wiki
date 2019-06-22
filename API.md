@@ -82,6 +82,12 @@ Endpoint que permite eliminar un amigo de la lista de amigos para el usuario act
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "no_longer_friend": "<email_del_ex_amigo>"}`
 * Retorna: `{"status": "OK"}`
 
+### `SERVIDOR/upload_calendar`, POST
+Endpoint que permite subir un calendario para establecer la lista de clases de un usuario. Reemplaza la lista actual de clases. Requiere autenticación.
+
+* Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "file": "<el archivo .ics>"}`. Usar un `<input type="file">` en un form.
+* Retorna: `{"status": "OK"}`
+
 ### `SERVIDOR/poll`, POST
 Endpoint que retorna las notificaciones que deben mostrarse a un usuario (sólo las generadas por el servidor, o sea las peticiones de posición realizadas o respondidas por amigos). Requiere autenticación.
 
