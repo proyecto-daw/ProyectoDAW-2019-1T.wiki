@@ -165,7 +165,7 @@ Endpoint para que el administrador pueda agregar y quitar el rol de administrado
 Endpoint para que el administrador pueda agregar nuevas rutas (conexiones entre un par de waypoints, cada una con una distancia). Requiere autenticación Y ADMIN!
 
 * Datos: `{"username": "<email de usuario>", "password": "<contraseña>", "source": "<id_de_un_waypoint>", "target": "<id_del_otro_waypoint>", "distance": "<distancia_entre_waypoints>"}`
-* Retorna: `{"result": "OK"}` o `{"result": "ERROR"}` si no se pudo crear la ruta (probablemente los waypoints no son vecinos)
+* Retorna: `{"result": "OK"}`
 
 ## Tipos de datos
 
